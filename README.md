@@ -60,7 +60,7 @@ All read-only, mapped to confirmed endpoints in the Software APIs spec:
 | `sl_list_virtual_accounts`       | `GET /pnp/v2/accounts/{smartAccountDomain}/virtual-accounts` |
 | `sl_search_product_instances`    | `GET /licensing/v2/accounts/{smartAccountDomain}/devices` |
 | `sl_get_subscription_consumption`| `GET /ea/v1/subscription/account/{smartAccountDomain}/consumption` |
-| `sl_get_license_summary`         | `POST /licensing/v2/get-summary` (read-only query; POST because the API takes a JSON body). Per-Virtual-Account owned/in-use counts and compliance, plus DNA Advantage/Essentials in-use totals (DNA-branded licenses only) |
+| `sl_get_license_summary`         | `POST /licensing/v2/get-summary` (read-only query; POST because the API takes a JSON body). Per-Virtual-Account owned/in-use counts and compliance, plus DNA Advantage/Essentials in-use totals (DNA-branded licenses plus the Catalyst Switching Advantage/Essentials equivalent; Network/Networkstack and per-platform Switching licenses excluded) |
 | `sl_get_license_inventory`       | GET passthrough to any confirmed relative path (escape hatch) |
 
 > **More endpoints available.** The spec has 130 operations (license summary,

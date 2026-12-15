@@ -154,9 +154,11 @@ def register(mcp: FastMCP, ctx: ServerContext) -> None:
             "'smart_account_id', and the VA by 'virtual_account_name' or "
             "'virtual_account_id'. Returns compact per-tag counts (license_details "
             "dropped) plus dna_advantage_in_use / dna_essentials_in_use and the tags "
-            "that fed them. Totals cover DNA-branded licenses only (names containing "
-            "'DNA'); Network/Networkstack Advantage/Essentials and newer non-DNA names "
-            "are NOT counted."
+            "that fed them. Totals cover DNA-branded licenses (names containing 'DNA', "
+            "incl. C9500-DNA-16X/40X-A/E) plus their new-generation equivalent, "
+            "'Advantage/Essentials License for Catalyst Switching' (e.g. LIC-CS-AC1-M-A/E). "
+            "Network/Networkstack/NW Advantage/Essentials and per-platform names such as "
+            "'Cisco 9350 Switching Advantage' are NOT counted."
         ),
     )
     @soft
