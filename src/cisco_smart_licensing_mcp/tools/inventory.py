@@ -39,8 +39,9 @@ if TYPE_CHECKING:
 
     from ..registry import ServerContext
 
-_DNA_A = re.compile(r"\bDNA[- ]?A(dvantage)?\b", re.I)
-_DNA_E = re.compile(r"\bDNA[- ]?E(ssentials)?\b", re.I)
+# Also matches C9500 port-bundle SKUs such as C9500-DNA-16X-A / C9500-DNA-40X-E.
+_DNA_A = re.compile(r"\bDNA(?:[- ]?|-\d+X-)A(dvantage)?\b", re.I)
+_DNA_E = re.compile(r"\bDNA(?:[- ]?|-\d+X-)E(ssentials)?\b", re.I)
 
 
 def _is_dna_a(feature: str) -> bool:

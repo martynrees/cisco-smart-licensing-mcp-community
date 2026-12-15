@@ -158,6 +158,17 @@ _SUMMARY = {
 }
 
 
+def test_dna_classifier_counts_c9500_port_bundle_skus() -> None:
+    for name in ("C9500-DNA-16X-A", "C9500-DNA-40X-A", "C9300 48P DNA Advantage",
+                 "Routing DNA Advantage: Tier 2: 1G", "C3850 Low Port DNA-A"):
+        assert inventory._is_dna_a(name) and not inventory._is_dna_e(name), name
+    for name in ("C9500-DNA-16X-E", "Aironet DNA Essentials Term", "C9300 48P DNA Essentials"):
+        assert inventory._is_dna_e(name) and not inventory._is_dna_a(name), name
+    for name in ("C9300 48P Network Advantage", "AP Perpetual Networkstack Advantage",
+                 "C9500 Network Essentials"):
+        assert not inventory._is_dna_a(name) and not inventory._is_dna_e(name), name
+
+
 def test_license_summary_ids_headers_and_dna_sums(
     context: ServerContext, fake_mcp, httpx_mock: HTTPXMock
 ) -> None:
