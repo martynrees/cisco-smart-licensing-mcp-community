@@ -44,12 +44,20 @@ _DNA_A = re.compile(r"\bDNA(?:[- ]?|-\d+X-)A(dvantage)?\b", re.I)
 _DNA_E = re.compile(r"\bDNA(?:[- ]?|-\d+X-)E(ssentials)?\b", re.I)
 
 
+# New-generation switches (e.g. C9350) replace DNA-A/E with Catalyst Switching
+# licences, e.g. LIC-CS-AC1-M-A = "Advantage License for Catalyst Switching
+# Fixed Access Tier 1, Medium". Count those as the DNA-A/E equivalent. The
+# per-platform "Cisco 9350 Switching Advantage" licence is NOT counted.
+_CS_A = re.compile(r"\bAdvantage License for Catalyst Switching\b", re.I)
+_CS_E = re.compile(r"\bEssentials License for Catalyst Switching\b", re.I)
+
+
 def _is_dna_a(feature: str) -> bool:
-    return bool(_DNA_A.search(feature)) and "DNA" in feature.upper()
+    return (bool(_DNA_A.search(feature)) and "DNA" in feature.upper()) or bool(_CS_A.search(feature))
 
 
 def _is_dna_e(feature: str) -> bool:
-    return bool(_DNA_E.search(feature)) and "DNA" in feature.upper()
+    return (bool(_DNA_E.search(feature)) and "DNA" in feature.upper()) or bool(_CS_E.search(feature))
 
 
 RelativeApiPath = Annotated[

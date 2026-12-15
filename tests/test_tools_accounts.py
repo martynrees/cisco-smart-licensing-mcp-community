@@ -164,8 +164,15 @@ def test_dna_classifier_counts_c9500_port_bundle_skus() -> None:
         assert inventory._is_dna_a(name) and not inventory._is_dna_e(name), name
     for name in ("C9500-DNA-16X-E", "Aironet DNA Essentials Term", "C9300 48P DNA Essentials"):
         assert inventory._is_dna_e(name) and not inventory._is_dna_a(name), name
+    for name in ("Advantage License for Catalyst Switching Fixed Access Tier 1, Medium",
+                 "Advantage License for Catalyst Switching Fixed Access Tier 1, Large"):
+        assert inventory._is_dna_a(name) and not inventory._is_dna_e(name), name
+    assert inventory._is_dna_e("Essentials License for Catalyst Switching Fixed Access Tier 1, Large")
+    assert not inventory._is_dna_a("Essentials License for Catalyst Switching Fixed Access Tier 1, Large")
     for name in ("C9300 48P Network Advantage", "AP Perpetual Networkstack Advantage",
-                 "C9500 Network Essentials"):
+                 "C9500 Network Essentials", "Cisco 9350 Switching Advantage",
+                 "Cisco 9350 Switching Essentials", "C9300X Low-density NW Advantage Fiber Agg/Core",
+                 "ISE Advantage", "DCN Advantage for 10G+ XF"):
         assert not inventory._is_dna_a(name) and not inventory._is_dna_e(name), name
 
 
